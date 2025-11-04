@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.macro.mall.useroperation.mapper.UmsMarketingActivityRuleMapper">
+    <resultMap id="BaseResultMap" type="com.macro.mall.useroperation.model.UmsMarketingActivityRule">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="activity_id" jdbcType="BIGINT" property="activityId"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="content" jdbcType="VARCHAR" property="content"/>
+        <result column="priority" jdbcType="INTEGER" property="priority"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, activity_id, type, content, priority, create_time, update_time
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity_rule
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from ums_marketing_activity_rule
+        where id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <insert id="insert" parameterType="com.macro.mall.useroperation.model.UmsMarketingActivityRule">
+        insert into ums_marketing_activity_rule (id, activity_id, type, 
+        content, priority, create_time, 
+        update_time)
+        values (#{id,jdbcType=BIGINT}, #{activityId,jdbcType=BIGINT}, #{type,jdbcType=INTEGER}, 
+        #{content,jdbcType=VARCHAR}, #{priority,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, 
+        #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.macro.mall.useroperation.model.UmsMarketingActivityRule">
+        insert into ums_marketing_activity_rule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="activityId != null">activity_id,</if>
+            <if test="type != null">type,</if>
+            <if test="content != null">content,</if>
+            <if test="priority != null">priority,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="activityId != null">#{activityId,jdbcType=BIGINT},</if>
+            <if test="type != null">#{type,jdbcType=INTEGER},</if>
+            <if test="content != null">#{content,jdbcType=VARCHAR},</if>
+            <if test="priority != null">#{priority,jdbcType=INTEGER},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.macro.mall.useroperation.model.UmsMarketingActivityRule">
+        update ums_marketing_activity_rule
+        <set>
+            <if test="activityId != null">activity_id = #{activityId,jdbcType=BIGINT},</if>
+            <if test="type != null">type = #{type,jdbcType=INTEGER},</if>
+            <if test="content != null">content = #{content,jdbcType=VARCHAR},</if>
+            <if test="priority != null">priority = #{priority,jdbcType=INTEGER},</if>
+            <if test="createTime != null">create_time = #{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.macro.mall.useroperation.model.UmsMarketingActivityRule">
+        update ums_marketing_activity_rule
+        set activity_id = #{activityId,jdbcType=BIGINT},
+        type = #{type,jdbcType=INTEGER},
+        content = #{content,jdbcType=VARCHAR},
+        priority = #{priority,jdbcType=INTEGER},
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+        update_time = #{updateTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectByActivityId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity_rule
+        where activity_id = #{activityId,jdbcType=BIGINT}
+        order by priority desc
+    </select>
+
+    <select id="selectByActivityIdAndType" parameterType="map" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity_rule
+        where activity_id = #{activityId,jdbcType=BIGINT}
+        and type = #{type,jdbcType=INTEGER}
+        order by priority desc
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into ums_marketing_activity_rule (activity_id, type, content, priority, create_time, update_time)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.activityId,jdbcType=BIGINT}, #{item.type,jdbcType=INTEGER}, #{item.content,jdbcType=VARCHAR}, #{item.priority,jdbcType=INTEGER}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.updateTime,jdbcType=TIMESTAMP})
+        </foreach>
+    </insert>
+</mapper>

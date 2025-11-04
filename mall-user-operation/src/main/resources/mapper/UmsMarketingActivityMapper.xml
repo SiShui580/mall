@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.macro.mall.useroperation.mapper.UmsMarketingActivityMapper">
+    <resultMap id="BaseResultMap" type="com.macro.mall.useroperation.model.UmsMarketingActivity">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="start_time" jdbcType="TIMESTAMP" property="startTime"/>
+        <result column="end_time" jdbcType="TIMESTAMP" property="endTime"/>
+        <result column="coverage_count" jdbcType="INTEGER" property="coverageCount"/>
+        <result column="participate_count" jdbcType="INTEGER" property="participateCount"/>
+        <result column="conversion_rate" jdbcType="DOUBLE" property="conversionRate"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, description, type, status, start_time, end_time, coverage_count, participate_count, conversion_rate, create_time, update_time
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from ums_marketing_activity
+        where id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <insert id="insert" parameterType="com.macro.mall.useroperation.model.UmsMarketingActivity">
+        insert into ums_marketing_activity (id, name, description, 
+        type, status, start_time, 
+        end_time, coverage_count, participate_count, 
+        conversion_rate, create_time, update_time)
+        values (#{id,jdbcType=BIGINT}, #{name,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR}, 
+        #{type,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, #{startTime,jdbcType=TIMESTAMP}, 
+        #{endTime,jdbcType=TIMESTAMP}, #{coverageCount,jdbcType=INTEGER}, #{participateCount,jdbcType=INTEGER}, 
+        #{conversionRate,jdbcType=DOUBLE}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.macro.mall.useroperation.model.UmsMarketingActivity">
+        insert into ums_marketing_activity
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="description != null">description,</if>
+            <if test="type != null">type,</if>
+            <if test="status != null">status,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="coverageCount != null">coverage_count,</if>
+            <if test="participateCount != null">participate_count,</if>
+            <if test="conversionRate != null">conversion_rate,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="name != null">#{name,jdbcType=VARCHAR},</if>
+            <if test="description != null">#{description,jdbcType=VARCHAR},</if>
+            <if test="type != null">#{type,jdbcType=INTEGER},</if>
+            <if test="status != null">#{status,jdbcType=INTEGER},</if>
+            <if test="startTime != null">#{startTime,jdbcType=TIMESTAMP},</if>
+            <if test="endTime != null">#{endTime,jdbcType=TIMESTAMP},</if>
+            <if test="coverageCount != null">#{coverageCount,jdbcType=INTEGER},</if>
+            <if test="participateCount != null">#{participateCount,jdbcType=INTEGER},</if>
+            <if test="conversionRate != null">#{conversionRate,jdbcType=DOUBLE},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.macro.mall.useroperation.model.UmsMarketingActivity">
+        update ums_marketing_activity
+        <set>
+            <if test="name != null">name = #{name,jdbcType=VARCHAR},</if>
+            <if test="description != null">description = #{description,jdbcType=VARCHAR},</if>
+            <if test="type != null">type = #{type,jdbcType=INTEGER},</if>
+            <if test="status != null">status = #{status,jdbcType=INTEGER},</if>
+            <if test="startTime != null">start_time = #{startTime,jdbcType=TIMESTAMP},</if>
+            <if test="endTime != null">end_time = #{endTime,jdbcType=TIMESTAMP},</if>
+            <if test="coverageCount != null">coverage_count = #{coverageCount,jdbcType=INTEGER},</if>
+            <if test="participateCount != null">participate_count = #{participateCount,jdbcType=INTEGER},</if>
+            <if test="conversionRate != null">conversion_rate = #{conversionRate,jdbcType=DOUBLE},</if>
+            <if test="createTime != null">create_time = #{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.macro.mall.useroperation.model.UmsMarketingActivity">
+        update ums_marketing_activity
+        set name = #{name,jdbcType=VARCHAR},
+        description = #{description,jdbcType=VARCHAR},
+        type = #{type,jdbcType=INTEGER},
+        status = #{status,jdbcType=INTEGER},
+        start_time = #{startTime,jdbcType=TIMESTAMP},
+        end_time = #{endTime,jdbcType=TIMESTAMP},
+        coverage_count = #{coverageCount,jdbcType=INTEGER},
+        participate_count = #{participateCount,jdbcType=INTEGER},
+        conversion_rate = #{conversionRate,jdbcType=DOUBLE},
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+        update_time = #{updateTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectByStatus" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity
+        where status = #{status,jdbcType=INTEGER}
+        order by start_time desc
+    </select>
+
+    <select id="selectByTimeRange" parameterType="map" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity
+        where start_time >= #{startTime,jdbcType=TIMESTAMP}
+        and end_time <= #{endTime,jdbcType=TIMESTAMP}
+        order by start_time desc
+    </select>
+
+    <select id="selectByType" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity
+        where type = #{type,jdbcType=INTEGER}
+        order by start_time desc
+    </select>
+
+    <select id="selectOrderByCoverageCountDesc" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity
+        order by coverage_count desc
+        limit 10
+    </select>
+
+    <select id="selectOrderByConversionRateDesc" resultMap="BaseResultMap">
+        select 
+        <include refid="Base_Column_List" />
+        from ums_marketing_activity
+        order by conversion_rate desc
+        limit 10
+    </select>
+</mapper>
