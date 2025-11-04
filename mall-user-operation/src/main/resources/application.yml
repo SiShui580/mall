@@ -1,0 +1,90 @@
+server:
+  port: 8087
+spring:
+  application:
+    name: mall-user-operation
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/mall?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    database: 1
+  # Elasticsearch配置
+  elasticsearch:
+    uris: http://localhost:9200
+  # RabbitMQ配置
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  # Quartz配置
+  quartz:
+    job-store-type: jdbc
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: clusteredScheduler
+            instanceId: AUTO
+          jobStore:
+            class: org.quartz.impl.jdbcjobstore.JobStoreTX
+            driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+            tablePrefix: QRTZ_
+            isClustered: true
+            clusterCheckinInterval: 10000
+            useProperties: false
+          threadPool:
+            class: org.quartz.simpl.SimpleThreadPool
+            threadCount: 10
+            threadPriority: 5
+            threadsInheritContextClassLoaderOfInitializingThread: true
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 日志配置
+logging:
+  level:
+    com.macro.mall.useroperation.mapper: debug
+
+# 个性化推荐配置
+recommendation:
+  # 协同过滤推荐配置
+  collaborative-filtering:
+    # 邻居数量
+    neighbor-count: 20
+    # 推荐数量
+    recommend-count: 10
+    # 计算周期（秒）
+    calculate-interval: 3600
+  # 内容推荐配置
+  content-based:
+    # 特征数量
+    feature-count: 50
+    # 推荐数量
+    recommend-count: 10
+    # 计算周期（秒）
+    calculate-interval: 7200
+
+# 数据洞察配置
+insight:
+  # 数据同步周期（秒）
+  sync-interval: 1800
+  # 报表生成周期（秒）
+  report-interval: 86400
+  # 异常检测阈值
+  anomaly-threshold: 0.8
+
+# 营销活动配置
+marketing:
+  # 推送模板路径
+  template-path: classpath:template/
+  # 推送频率限制（次/天）
+  push-limit: 5

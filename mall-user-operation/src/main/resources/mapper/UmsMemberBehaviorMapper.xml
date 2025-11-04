@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.macro.mall.useroperation.mapper.UmsMemberBehaviorMapper">
+    <resultMap id="BaseResultMap" type="com.macro.mall.useroperation.model.UmsMemberBehavior">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="member_id" jdbcType="BIGINT" property="memberId"/>
+        <result column="behavior_type" jdbcType="INTEGER" property="behaviorType"/>
+        <result column="related_id" jdbcType="BIGINT" property="relatedId"/>
+        <result column="behavior_detail" jdbcType="VARCHAR" property="behaviorDetail"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="ip" jdbcType="VARCHAR" property="ip"/>
+        <result column="device_info" jdbcType="VARCHAR" property="deviceInfo"/>
+        <result column="browser_info" jdbcType="VARCHAR" property="browserInfo"/>
+        <result column="location" jdbcType="VARCHAR" property="location"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, member_id, behavior_type, related_id, behavior_detail, create_time, ip, device_info, browser_info, location
+    </sql>
+
+    <insert id="insert" parameterType="com.macro.mall.useroperation.model.UmsMemberBehavior">
+        insert into ums_member_behavior (member_id, behavior_type, related_id, behavior_detail, create_time, ip, device_info, browser_info, location)
+        values (#{memberId,jdbcType=BIGINT}, #{behaviorType,jdbcType=INTEGER}, #{relatedId,jdbcType=BIGINT}, #{behaviorDetail,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{ip,jdbcType=VARCHAR}, #{deviceInfo,jdbcType=VARCHAR}, #{browserInfo,jdbcType=VARCHAR}, #{location,jdbcType=VARCHAR})
+    </insert>
+
+    <select id="selectByMemberId" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List" />
+        from ums_member_behavior
+        where member_id = #{memberId,jdbcType=BIGINT}
+        order by create_time desc
+        limit #{pageSize} offset #{pageNum}
+    </select>
+
+    <select id="selectByBehaviorType" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List" />
+        from ums_member_behavior
+        where behavior_type = #{behaviorType,jdbcType=INTEGER}
+        <if test="startTime != null">
+            and create_time &gt;= #{startTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endTime != null">
+            and create_time &lt;= #{endTime,jdbcType=TIMESTAMP}
+        </if>
+        order by create_time desc
+        limit #{pageSize} offset #{pageNum}
+    </select>
+
+    <select id="selectByTimeRange" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List" />
+        from ums_member_behavior
+        <if test="startTime != null">
+            where create_time &gt;= #{startTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endTime != null">
+            <if test="startTime != null">
+                and
+            </if>
+            create_time &lt;= #{endTime,jdbcType=TIMESTAMP}
+        </if>
+        order by create_time desc
+        limit #{pageSize} offset #{pageNum}
+    </select>
+
+    <select id="selectGroupByBehaviorType" resultType="java.util.Map">
+        select behavior_type, count(*) as count
+        from ums_member_behavior
+        <if test="startTime != null">
+            where create_time &gt;= #{startTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endTime != null">
+            <if test="startTime != null">
+                and
+            </if>
+            create_time &lt;= #{endTime,jdbcType=TIMESTAMP}
+        </if>
+        group by behavior_type
+        order by count desc
+    </select>
+
+    <select id="selectGroupByHour" resultType="java.util.Map">
+        select hour(create_time) as hour, count(*) as count
+        from ums_member_behavior
+        where date(create_time) = date(#{date,jdbcType=TIMESTAMP})
+        group by hour(create_time)
+        order by hour
+    </select>
+
+    <select id="selectRecentBehavior" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List" />
+        from ums_member_behavior
+        where member_id = #{memberId,jdbcType=BIGINT}
+        order by create_time desc
+        limit #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="countBehavior" resultType="java.lang.Integer">
+        select count(*)
+        from ums_member_behavior
+        where member_id = #{memberId,jdbcType=BIGINT}
+        <if test="behaviorType != null">
+            and behavior_type = #{behaviorType,jdbcType=INTEGER}
+        </if>
+        <if test="startTime != null">
+            and create_time &gt;= #{startTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endTime != null">
+            and create_time &lt;= #{endTime,jdbcType=TIMESTAMP}
+        </if>
+    </select>
+</mapper>
