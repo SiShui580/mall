@@ -6,6 +6,7 @@ import com.macro.mall.model.PmsProductLadder;
 import com.macro.mall.model.PmsSkuStock;
 import com.macro.mall.portal.dao.PortalProductDao;
 import com.macro.mall.portal.domain.CartPromotionItem;
+import com.macro.mall.portal.domain.DirectOrderItemParam;
 import com.macro.mall.portal.domain.PromotionProduct;
 import com.macro.mall.portal.service.OmsPromotionService;
 import org.springframework.beans.BeanUtils;
@@ -32,6 +33,32 @@ public class OmsPromotionServiceImpl implements OmsPromotionService {
         //2.查询所有商品的优惠相关信息
         List<PromotionProduct> promotionProductList = getPromotionProductList(cartItemList);
         //3.根据商品促销类型计算商品促销优惠价格
+        return calcPromotion(productCartMap, promotionProductList);
+    }
+    
+    @Override
+    public List<CartPromotionItem> calcDirectOrderPromotion(List<DirectOrderItemParam> items) {
+        //1.将DirectOrderItemParam转换为OmsCartItem
+        List<OmsCartItem> cartItemList = new ArrayList<>();
+        for (DirectOrderItemParam item : items) {
+            OmsCartItem cartItem = new OmsCartItem();
+            cartItem.setProductId(item.getProductId());
+            cartItem.setProductSkuId(item.getProductSkuId());
+            cartItem.setQuantity(item.getQuantity());
+            cartItemList.add(cartItem);
+        }
+        //2.先根据productId对CartItem进行分组，以spu为单位进行计算优惠
+        Map<Long, List<OmsCartItem>> productCartMap = groupCartItemBySpu(cartItemList);
+        //3.查询所有商品的优惠相关信息
+        List<PromotionProduct> promotionProductList = getPromotionProductList(cartItemList);
+        //4.根据商品促销类型计算商品促销优惠价格
+        return calcPromotion(productCartMap, promotionProductList);
+    }
+    
+    /**
+     * 计算商品促销优惠价格
+     */
+    private List<CartPromotionItem> calcPromotion(Map<Long, List<OmsCartItem>> productCartMap, List<PromotionProduct> promotionProductList) {
         List<CartPromotionItem> cartPromotionItemList = new ArrayList<>();
         for (Map.Entry<Long, List<OmsCartItem>> entry : productCartMap.entrySet()) {
             Long productId = entry.getKey();
