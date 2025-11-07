@@ -2,6 +2,7 @@ package com.macro.mall.portal.service;
 
 import com.macro.mall.common.api.CommonPage;
 import com.macro.mall.portal.domain.ConfirmOrderResult;
+import com.macro.mall.portal.domain.DirectOrderParam;
 import com.macro.mall.portal.domain.OmsOrderDetail;
 import com.macro.mall.portal.domain.OrderParam;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +25,12 @@ public interface OmsPortalOrderService {
      */
     @Transactional
     Map<String, Object> generateOrder(OrderParam orderParam);
+    
+    /**
+     * 根据直接购买商品信息生成订单
+     */
+    @Transactional
+    Map<String, Object> generateDirectOrder(DirectOrderParam directOrderParam);
 
     /**
      * 支付成功后的回调
